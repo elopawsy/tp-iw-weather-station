@@ -1,0 +1,26 @@
+meta-weather-station
+====================
+
+Couche Yocto pour le TP « Ingénierie du Web » (M2 ESGI).
+
+Construit une image "station météo" autonome pour qemux86-64 :
+- broker MQTT local (Mosquitto),
+- capteur Python (sensor.py) publiant température/humidité toutes les 10 s
+  sur le topic esgi/m2/meteo,
+- API REST Flask (api.py) servie par Gunicorn, exposant /api/v1/meteo,
+- Nginx configuré en reverse-proxy (port 80 -> 127.0.0.1:8000),
+- services gérés par systemd.
+
+Dépendances de couches (à activer dans bblayers.conf) :
+  meta-oe, meta-python, meta-networking, meta-webserver (openembedded)
+
+Recette d'image : weather-station-image
+Recette applicative : weather-station-app
+
+Build :
+  source oe-init-build-env build-tp0
+  bitbake weather-station-image
+
+Test :
+  runqemu qemux86-64 nographic slirp,hostfwd=tcp::8080-:80
+  curl http://localhost:8080/api/v1/meteo

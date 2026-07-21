@@ -1,0 +1,13 @@
+[Unit]
+Description=Weather sensor MQTT publisher
+After=mosquitto.service network.target
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/bin/sensor.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

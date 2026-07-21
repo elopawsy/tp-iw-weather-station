@@ -1,0 +1,14 @@
+[Unit]
+Description=Weather REST API (Gunicorn)
+After=mosquitto.service network.target
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/bin
+ExecStart=/usr/bin/gunicorn --bind 127.0.0.1:8000 --workers 2 api:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
